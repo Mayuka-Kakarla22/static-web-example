@@ -9,7 +9,7 @@ function App() {
     <div className="App">
       <header className="App-header">
         <div className="App-badge">Deployed by AWS CodePipeline</div>
-        <h1>Static Web Example</h1>
+                <h1>Static Web Example - Updated by Mayuka</h1>
         <p>
           Edit <code>src/App.js</code>, push to GitHub, and the pipeline will rebuild and redeploy this page.
         </p>
