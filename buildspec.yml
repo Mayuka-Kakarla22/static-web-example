@@ -1,0 +1,26 @@
+version: 0.2
+
+# CodeBuild instructions: install dependencies, build the React app,
+# and hand the contents of the build/ folder to CodePipeline as the build artifact.
+
+env:
+  variables:
+    CI: "false"   # stop react-scripts from treating lint warnings as build errors
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+  pre_build:
+    commands:
+      - echo "Installing dependencies..."
+      - npm install --no-audit --no-fund
+  build:
+    commands:
+      - echo "Building the static site..."
+      - npm run build
+
+artifacts:
+  base-directory: build
+  files:
+    - '**/*'
